@@ -2,19 +2,24 @@
 const config = require('../config');
 
 const requestBody = {
-    // put your body here
+    "firstName": "Leo",
+    "phone": "+10001234567",
+    "address": "90012 200 N. Spring Street, LA"
 }
 
-test('', async () => {
-    try {
-		const response = await fetch(`${config.API_URL}/your/endpoint`, {
+test('returns status 201 for creating a user account', async () => {
+    let actualStatus;
+	try {
+		const response = await fetch(`${config.API_URL}/api/v1/users`, {
 			method: 'POST',
 			headers: {
 			'Content-Type': 'application/json'
 			},
 			body: JSON.stringify(requestBody)
 		});
+		actualStatus = response.status;		
 	} catch (error) {
 		console.error(error);
 	}
+	expect(actualStatus).toBe(201);
 });
