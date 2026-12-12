@@ -4,7 +4,7 @@ const config = require('../config');
 test('Returns status 200 for deleting the kit', async () => {
     let actualStatus;
 	try {
-		response = await fetch(`${config.API_URL}/api/v1/kits/5`, {
+		let response = await fetch(`${config.API_URL}/api/v1/kits/5`, {
 			method: 'DELETE',
 		});
 		actualStatus = response.status;
