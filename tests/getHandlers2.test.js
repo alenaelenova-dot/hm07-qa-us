@@ -5,7 +5,7 @@ test('the whole shape of delivery object', async () => {
     let data = [];
     try {
         const response = await fetch(`${config.API_URL}/api/v1/couriers`);
-        const data = await response.json();  
+        data = await response.json();  
     } catch (error) {
         console.error(error);
     }
