@@ -7,7 +7,7 @@ const requestBody = {
     "address": "90012 200 N. Spring Street, LA"
 }
 
-test('check the length of authtoken to be 36 characters', async () => {
+test('Check the length of authtoken to be 36 characters', async () => {
     let response;
     try {
         response = await fetch(`${config.API_URL}/api/v1/users`, {

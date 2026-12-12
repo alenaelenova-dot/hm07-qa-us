@@ -7,7 +7,7 @@ const requestBody = {
     "address": "90012 200 N. Spring Street, LA"
 }
 
-test('returns status 201 for creating a user account', async () => {
+test('Returns status 201 for creating a user account', async () => {
     let actualStatus;
 	try {
 		const response = await fetch(`${config.API_URL}/api/v1/users`, {
