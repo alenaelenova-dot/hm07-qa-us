@@ -1,9 +1,9 @@
 # Sprint 7 project
 
 ## Description
-Creating automated tests for checking API.Urban Grocers to work as expected.  
+Creating automated tests for checking API.Urban Grocers to work as expected.
 
-## The documentation source: URL/docs/ 
+## The documentation source: URL/docs/
 
 ## Technologies & Techniques
 * Language:  JavaScript 
@@ -16,12 +16,8 @@ Creating automated tests for checking API.Urban Grocers to work as expected.
    git clone git@github.com:alenaelenova-dot/hm07-qa-us.git
    cd hm07-qa-us.git
    
-2. **Install dependencies:**      
-   # Для Node.js:
+2. **Install dependencies:**
    npm install
    
 3. **Execute the test suite:**
-     # Для Node.js (Jest):
    npx jest "...test.js"
-
-
