@@ -1,5 +1,6 @@
 // eslint-disable-next-line no-undef
 const config = require('../config');
+let response;
 
 const requestBody = {
 	"name": "Refresh kit",
@@ -26,7 +27,7 @@ const requestBody = {
 test('Returns status 200 for Changing the kit', async () => {
     let actualStatus;
 	try {
-		const response = await fetch(`${config.API_URL}/api/v1/kits/6`, {
+		response = await fetch(`${config.API_URL}/api/v1/kits/6`, {
 			method: 'PUT',
 			headers: {
 			'Content-Type': 'application/json'
@@ -38,4 +39,22 @@ test('Returns status 200 for Changing the kit', async () => {
 		console.error(error);
 	}
 	expect(actualStatus).toBe(200);
+});
+
+test('Returns property ok true for Changing the kit', async () => {
+    let response;
+    try {
+        response = await fetch(`${config.API_URL}/api/v1/kits/6`, {
+            method: 'PUT',
+            headers: {
+            'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(requestBody)
+        });
+    } catch (error) {
+        console.error(error);
+    }
+    let data = await response.json();
+    expect(data).toHaveProperty('ok');
+    expect(data.ok).toBe(true);
 });
